@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import type { Project } from '../src/orx.ts'
 import { composer, expect, test } from '../src/test.ts'
 
 async function gripBox(page: Page) {
@@ -56,4 +57,42 @@ test('a composer dragged short still grows with the draft', async ({ page, proje
     await composer(page).press('Shift+Enter')
     await expect.poll(async () => (await gripBox(page)).y).toBeLessThanOrEqual(tall)
   })
+})
+
+// WebKit ends a composition before it dispatches the Return that ended it. CodeMirror then drops
+// that keydown in Safari as the Return that confirmed a candidate, which WebKit sends as keyCode
+// 229; a Korean input method commits its syllable and passes the Return on as keyCode 13.
+async function openInSafari(page: Page, project: Project) {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'vendor', { get: () => 'Apple Computer, Inc.' }))
+  await project.open(page)
+}
+
+async function endCompositionWithReturn(page: Page, data: string, keyCode: number) {
+  await composer(page).evaluate((element, { data, keyCode }) => {
+    element.dispatchEvent(new CompositionEvent('compositionend', { data, bubbles: true }))
+    element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode, bubbles: true, cancelable: true }))
+  }, { data, keyCode })
+}
+
+test('in Safari, Return after a Hangul syllable sends the message', async ({ page, project, agent }) => {
+  agent.script('안녕하세요', [{ say: 'Received the Hangul message.' }])
+  await openInSafari(page, project)
+
+  await composer(page).fill('안녕하세요')
+  await endCompositionWithReturn(page, '요', 13)
+
+  await expect(page.getByText('Received the Hangul message.')).toBeVisible()
+})
+
+test('in Safari, Return that confirms a candidate leaves it in the draft', async ({ page, project, agent }) => {
+  agent.script('日本語の文', [{ say: 'Received the confirmed draft.' }])
+  await openInSafari(page, project)
+
+  await composer(page).fill('日本語')
+  await endCompositionWithReturn(page, '日本語', 229)
+  await composer(page).press('End')
+  await composer(page).pressSequentially('の文')
+  await composer(page).press('Enter')
+
+  await expect(page.getByText('Received the confirmed draft.')).toBeVisible()
 })

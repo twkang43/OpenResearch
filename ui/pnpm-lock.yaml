@@ -188,6 +188,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  '@codemirror/view@6.43.15': 0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060
   mdast-util-gfm-autolink-literal@2.0.1: b6c92ec682456ca4b035718f71ee2b4a77d00da4c08cbc5e235e99eaabd96c45
 
 importers:
@@ -220,7 +221,7 @@ importers:
         version: 6.7.6
       '@codemirror/view':
         specifier: ^6.43.15
-        version: 6.43.15
+        version: 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@inlang/paraglide-js':
         specifier: ^2.25.0
         version: 2.25.0(typescript@5.9.3)(vite@6.4.3(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.32.0))
@@ -2666,14 +2667,14 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
 
   '@codemirror/commands@6.11.1':
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
 
   '@codemirror/lang-angular@0.1.4':
@@ -2713,7 +2714,7 @@ snapshots:
       '@codemirror/lang-javascript': 6.2.5
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/css': 1.3.9
       '@lezer/html': 1.3.13
@@ -2729,7 +2730,7 @@ snapshots:
       '@codemirror/language': 6.13.1
       '@codemirror/lint': 6.9.7
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/javascript': 1.5.6
 
@@ -2739,7 +2740,7 @@ snapshots:
       '@codemirror/lang-html': 6.4.12
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
@@ -2763,7 +2764,7 @@ snapshots:
       '@codemirror/lang-html': 6.4.12
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
@@ -2774,7 +2775,7 @@ snapshots:
       '@codemirror/lang-html': 6.4.12
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/markdown': 1.8.1
 
@@ -2837,7 +2838,7 @@ snapshots:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/xml': 1.0.6
 
@@ -2881,7 +2882,7 @@ snapshots:
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       '@lezer/common': 1.5.5
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
@@ -2894,7 +2895,7 @@ snapshots:
   '@codemirror/lint@6.9.7':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
+      '@codemirror/view': 6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
@@ -2903,7 +2904,7 @@ snapshots:
 
   '@codemirror/streamparser@6.0.0': {}
 
-  '@codemirror/view@6.43.15':
+  '@codemirror/view@6.43.15(patch_hash=0678e505aaaf5a9d899a367d69bb3625c32ab8652ee1f65ec9bbd912cf123060)':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7

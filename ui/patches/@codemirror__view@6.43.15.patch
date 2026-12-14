@@ -1,0 +1,36 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+index a75cdaf6caef51a98adee80a57536a9ca12a1e85..7de58c204aa2d8063128e22e4706a7e5f944abdf 100644
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -4710,8 +4710,11 @@ class InputState {
+         // confirm character selection. On Safari, when Enter is pressed,
+         // compositionend and keydown events are sometimes emitted in the
+         // wrong order. The key event should still be ignored, even when
+-        // it happens after the compositionend event.
+-        if (browser.safari && !browser.ios && this.compositionPendingKey && Date.now() - this.compositionEndedAt < 100) {
++        // it happens after the compositionend event. Only a key the IME
++        // handled (keyCode 229) confirmed it: a Korean IME commits the
++        // syllable and passes Return on as an ordinary key event.
++        if (browser.safari && !browser.ios && this.compositionPendingKey && Date.now() - this.compositionEndedAt < 100 &&
++            event.keyCode == 229) {
+             this.compositionPendingKey = false;
+             return true;
+         }
+diff --git a/dist/index.js b/dist/index.js
+index bda68ef32c8741c3c3f85bcf877953496ccf6e20..12726e1d035482592117a106b04a33986c1d1410 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -4706,8 +4706,11 @@ class InputState {
+         // confirm character selection. On Safari, when Enter is pressed,
+         // compositionend and keydown events are sometimes emitted in the
+         // wrong order. The key event should still be ignored, even when
+-        // it happens after the compositionend event.
+-        if (browser.safari && !browser.ios && this.compositionPendingKey && Date.now() - this.compositionEndedAt < 100) {
++        // it happens after the compositionend event. Only a key the IME
++        // handled (keyCode 229) confirmed it: a Korean IME commits the
++        // syllable and passes Return on as an ordinary key event.
++        if (browser.safari && !browser.ios && this.compositionPendingKey && Date.now() - this.compositionEndedAt < 100 &&
++            event.keyCode == 229) {
+             this.compositionPendingKey = false;
+             return true;
+         }
